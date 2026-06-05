@@ -2,28 +2,31 @@ import express from 'express'
 
 
 import 'dotenv/config'
-import { prisma } from './lib/prisma'
 
+import cookieParser from 'cookie-parser'
+import cors from 'cors'
+import morgan from 'morgan'
+import userRoutes from './route/user'
 const app=express()
+app.use(express.json({ limit: "10mb" }));
+app.use(
+    cors({
+        credentials: true,
+        origin: ["http://localhost:5173"],
+    }),
+);
+app.use(cookieParser())
+if (process.env.NODE_ENV === "development") app.use(morgan("dev"));
+
+
 
 const PORT=process.env.PORT
 
 
-app.use(express.json())
-
-
+app.use("/api/user", userRoutes);
 app.get('/',async(req,res)=>{
-   const newuser= await prisma.user.create({
-        data:{
-            email:"rat@gmail.com",
-            name:"kurama",
-
-
-        }
-    })
     return res.json({
-        message:"You are at '/' page welcome to express worlds!!!",
-        newuser
+        message:"You are at '/' page welcome to express worlds!!!"
     })
 })
 
