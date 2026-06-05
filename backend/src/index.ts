@@ -2,6 +2,7 @@ import express from 'express'
 
 
 import 'dotenv/config'
+import { prisma } from '../lib/prisma'
 
 const app=express()
 
@@ -11,9 +12,18 @@ const PORT=process.env.PORT
 app.use(express.json())
 
 
-app.get('/',(req,res)=>{
+app.get('/',async(req,res)=>{
+   const newuser= await prisma.user.create({
+        data:{
+            email:"k@gmail.com",
+            name:"kurama",
+
+
+        }
+    })
     return res.json({
-        message:"You are at '/' page welcome to express worlds!!!"
+        message:"You are at '/' page welcome to express worlds!!!",
+        newuser
     })
 })
 
