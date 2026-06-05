@@ -2,7 +2,7 @@ import express from 'express'
 
 
 import 'dotenv/config'
-import { prisma } from '../lib/prisma'
+import { prisma } from './lib/prisma'
 
 const app=express()
 
@@ -15,7 +15,7 @@ app.use(express.json())
 app.get('/',async(req,res)=>{
    const newuser= await prisma.user.create({
         data:{
-            email:"k@gmail.com",
+            email:"rat@gmail.com",
             name:"kurama",
 
 
