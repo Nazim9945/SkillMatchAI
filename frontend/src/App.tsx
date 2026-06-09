@@ -1,21 +1,19 @@
-import HeroSection from "./components/HeroSection";
+import { Route, Routes } from "react-router";
+import Homepage from "./pages/Homepage";
+import LoginPage from "./components/LoginPage";
 import Navbar from "./components/Navbar";
-import FeatureSection from "./components/Feature";
-import Pricing from "./components/PricingSection";
-import Footer from "./components/Footer";
+
 
 function App() {
-  return (
-    <div className="relative min-h-screen bg-neutral-50 flex flex-col">
-      <div className="absolute h-70 w-full bg-sky-200 inset-0 blur-3xl "></div>
+  return <>
+    <Navbar/>
+    <Routes>
 
-      <Navbar />
-      <HeroSection />
-      <FeatureSection/>
-      <Pricing/>
-      <Footer/>
+      <Route path="/" element={<Homepage/>}/>
+      <Route path="/login" element={<LoginPage/>}/>
 
-    </div>
-  );
+     
+    </Routes>
+  </>
 }
 export default App;

@@ -7,7 +7,7 @@ function Footer() {
       >
         skillMatchAI
       </span>
-      <span className="ml-20">©️ {new Date().getFullYear()} CareerAI. All rights reserved.</span>
+      <span className="ml-20">©️ {new Date().getFullYear()} SkillMatchAI. All rights reserved.</span>
       <div className="flex gap-5">
         {["Privacy", "Terms", "Contact"].map((i) => (
           <a key={i} href="#" className=" transition-colors">
