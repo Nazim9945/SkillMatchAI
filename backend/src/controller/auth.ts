@@ -5,9 +5,9 @@ import { prisma } from "../lib/prisma";
 import jwt from 'jsonwebtoken'
 
 export const auth = TryCatch(async (req,res) => {
-    // @ts-ignore
-    const id=req.userId
-    const code=req.body
+    
+    
+    const {code}=req.body
     
       if (!code) {
         return res.status(400).json({
