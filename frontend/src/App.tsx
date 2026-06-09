@@ -1,6 +1,8 @@
 import HeroSection from "./components/HeroSection";
 import Navbar from "./components/Navbar";
 import FeatureSection from "./components/Feature";
+import Pricing from "./components/PricingSection";
+import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -10,6 +12,8 @@ function App() {
       <Navbar />
       <HeroSection />
       <FeatureSection/>
+      <Pricing/>
+      <Footer/>
 
     </div>
   );
