@@ -1,5 +1,6 @@
 import HeroSection from "./components/HeroSection";
 import Navbar from "./components/Navbar";
+import FeatureSection from "./components/Feature";
 
 function App() {
   return (
@@ -8,6 +9,7 @@ function App() {
 
       <Navbar />
       <HeroSection />
+      <FeatureSection/>
 
     </div>
   );
