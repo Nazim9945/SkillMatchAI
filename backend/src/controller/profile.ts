@@ -1,9 +1,18 @@
-import {Request} from 'express'
+import { Request } from "express";
 import TryCatch from "../middleware/TryCatch";
+import { prisma } from "../lib/prisma";
 
 export const profile = TryCatch(async (req: Request, res) => {
-    // @ts-ignore
-  const user = req.user;
+  // @ts-ignore
+  const userId = req.userId;
 
-  res.json(user);
+  if (!userId) {
+    return res.status(401).json({ message: "Unauthorized" });
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+  });
+
+  res.json({ user });
 });

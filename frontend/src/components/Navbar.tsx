@@ -3,9 +3,11 @@ import { Button } from "./ui/button";
 
 import { motion } from "motion/react";
 import { Link, useNavigate } from "react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, User } from "lucide-react";
+import useContextData from "@/context/store";
 const Navbar = () => {
     const navigate=useNavigate()
+    const {isAuth}=useContextData()
     const [hoverIdx,setHoverIdx]=useState<number | null>(null)
   return (
     <motion.div
@@ -17,8 +19,9 @@ const Navbar = () => {
       }}
       className="fixed h-10 w-full flex items-center justify-between py-8 px-3 backdrop-blur-2xl bg-white/10 z-20 rounded-b-md"
     >
-     
-      <Link to={'/'} className="font-semibold text-2xl ">SkillMatchAI</Link>
+      <Link to={"/"} className="font-semibold text-2xl ">
+        SkillMatchAI
+      </Link>
       <div className="flex items-center justify-center gap-x-7">
         {["ResumeAnalyser", "ResumeBuilder", "Find Job", "InterviewPrep"].map(
           (val, idx) => {
@@ -42,18 +45,25 @@ const Navbar = () => {
         )}
       </div>
       <div>
-        <Button
-          onClick={() => {
-            navigate("/login");
-          }}
-          variant={"default"}
-          className="cursor-pointer group"
-        >
-          Get Started{" "}
-          <span className="ml-1 group-hover:translate-x-1">
-            <ArrowRight />
-          </span>
-        </Button>
+        {!isAuth && (
+          <Button
+            onClick={() => {
+              navigate("/login");
+            }}
+            variant={"default"}
+            className="cursor-pointer group"
+          >
+            Get Started{" "}
+            <span className="ml-1 group-hover:translate-x-1">
+              <ArrowRight />
+            </span>
+          </Button>
+        )}
+        {isAuth && (
+          <Button onClick={()=>navigate('/account')} className="h-5 w-5 rounded-full p-3 cursor-pointer">
+            <User />
+          </Button>
+        )}
       </div>
     </motion.div>
   );
