@@ -5,10 +5,30 @@ import { motion } from "motion/react";
 import { Link, useNavigate } from "react-router";
 import { ArrowRight, User } from "lucide-react";
 import useContextData from "@/context/store";
+
+const Datas:{tab:string,href:string}[]=[
+  {
+    tab:"ResumeAnanlyser",
+    href:"/resume-analyser"
+  },
+  {
+    tab:"ResumeBuilder",
+    href:"/resume-builder"
+  },
+  {
+    tab:"Find Job",
+    href:"/job-search"
+  },
+  {
+    tab:"InterviewPrep",
+    href:"/prep"
+  }
+]
 const Navbar = () => {
     const navigate=useNavigate()
     const {isAuth}=useContextData()
     const [hoverIdx,setHoverIdx]=useState<number | null>(null)
+   
   return (
     <div className="relative">
       <motion.div
@@ -18,22 +38,26 @@ const Navbar = () => {
           delay: 1.3,
           duration: 1,
         }}
-        className="fixed h-10 w-full flex items-center justify-between py-8 px-3 backdrop-blur-2xl bg-white/10 z-20 rounded-b-md"
+        className="fixed h-10 inset-0 w-full flex items-center justify-between py-8 px-3 backdrop-blur-2xl bg-white/10 z-20 rounded-b-md"
       >
         <Link to={"/"} className="font-semibold text-2xl ">
           SkillMatchAI
         </Link>
         <div className="flex items-center justify-center gap-x-7">
-          {["ResumeAnalyser", "ResumeBuilder", "Find Job", "InterviewPrep"].map(
+          {Datas.map(
             (val, idx) => {
               return (
                 <motion.div
-                  key={val}
+                  key={val.tab}
+                  onClick={()=>{
+                    navigate(`/${val.href}`)
+                  }}
                   className="cursor-pointer relative py-2 px-4"
                   onMouseEnter={() => setHoverIdx(idx)}
                   onMouseLeave={() => setHoverIdx(null)}
+
                 >
-                  {val}
+                  {val.tab}
                   {hoverIdx == idx && (
                     <motion.div
                       layoutId="hoverIdx"

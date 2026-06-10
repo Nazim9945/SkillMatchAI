@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import morgan from "morgan";
 import userRoutes from "./route/user";
+import aiRoutes from "./route/ai";
 const app = express();
 app.use(express.json({ limit: "10mb" }));
 if (process.env.NODE_ENV === "development") app.use(morgan("dev"));
@@ -21,6 +22,7 @@ app.use(cookieParser());
 const PORT = process.env.PORT;
 
 app.use("/api/user", userRoutes);
+app.use("/api/ai",aiRoutes)
 app.get("/", async (req, res) => {
   return res.json({
     message: "You are at '/' page welcome to express worlds!!!",

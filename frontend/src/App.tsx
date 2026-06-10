@@ -4,6 +4,9 @@ import LoginPage from "./pages/LoginPage";
 import Navbar from "./components/Navbar";
 import AccountPage from "./pages/AccountPage";
 import useContextData from "./context/store";
+import ResumeAnalyser from "./pages/ResumeAnalyser";
+import InterviewPrep from "./pages/InterviewPrep";
+import JobFind from "./pages/JobFind";
 import ResumeBuilder from "./pages/ResumeBuilder";
 
 
@@ -16,14 +19,17 @@ function App() {
   }
   return (
     <>
-      <div className="relative">
+      
         <Navbar />
-      </div>
+      
       <Routes>
         <Route path="/" element={<Homepage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/account" element={<AccountPage />} />
+        <Route path="/resume-analyser" element={<ResumeAnalyser />} />
         <Route path="/resume-builder" element={<ResumeBuilder />} />
+        <Route path="/job-search" element={<JobFind />} />
+        <Route path="/prep" element={<InterviewPrep />} />
       </Routes>
     </>
   );
