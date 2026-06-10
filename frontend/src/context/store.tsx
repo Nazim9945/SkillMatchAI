@@ -8,6 +8,7 @@ import {
 
 import axios from "axios";
 import { toast } from "sonner";
+import { useNavigate } from "react-router";
 interface User {
   _id: string;
   name: string;
@@ -28,6 +29,7 @@ interface AppContext {
 const Ctx = createContext<AppContext | null>(null);
 
 export const Provider = ({ children }: { children: ReactNode }) => {
+  const navigate=useNavigate()
   const [loading, setLoading] = useState(false);
   const [isAuth, setIsAuth] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -63,6 +65,7 @@ export const Provider = ({ children }: { children: ReactNode }) => {
     setIsAuth(false);
 
     toast("Logged Out", { position: "bottom-right" });
+    navigate('/')
   };
   useEffect(() => {
     fetchUser();
