@@ -3,10 +3,16 @@ import Homepage from "./pages/Homepage";
 import LoginPage from "./pages/LoginPage";
 import Navbar from "./components/Navbar";
 import AccountPage from "./pages/AccountPage";
+import useContextData from "./context/store";
 
 
 function App() {
-  console.log(import.meta.env.VITE_GOOGLE_CLIENT_ID!);
+  const {loading}=useContextData();
+  if(loading){
+    return <div className="min-h-screen flex items-center justify-center text-red-900 text-3xl">
+      ...Loading
+    </div>
+  }
   return <>
     <Navbar/>
     <Routes>
