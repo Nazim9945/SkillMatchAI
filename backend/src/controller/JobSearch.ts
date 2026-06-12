@@ -2,7 +2,7 @@ import { ai } from "../config/googleConfig";
 import { JobMatcherPrompt } from "../config/prompt";
 import { prisma } from "../lib/prisma";
 import { IUserReq } from "../middleware/authMiddleware";
-import TryCatch from "../middleware/TryCatch";
+import TryCatch from "../middleware/TryCatch.js";
 import { canMakeRequest, hasProAcess } from "./ResumeAnalyser";
 
 export const JobSearch = TryCatch(async (req: IUserReq, res) => {

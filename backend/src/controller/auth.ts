@@ -1,5 +1,5 @@
 import axios from "axios";
-import TryCatch from "../middleware/TryCatch";
+import TryCatch from "../middleware/TryCatch.js";
 import { oauth2client } from "../config/googleConfig";
 import { prisma } from "../lib/prisma";
 import jwt from "jsonwebtoken";

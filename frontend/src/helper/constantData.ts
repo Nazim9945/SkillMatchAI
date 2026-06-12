@@ -1,4 +1,4 @@
- export const data= {
+ export const dataAnalysis= {
         "atsScore": 88,
         "scoreBreakdown": {
             "formatting": {
@@ -61,3 +61,122 @@
         ],
         "summary": "This resume demonstrates strong ATS compatibility with its clean, single-column layout, standard section headings, and excellent use of keywords throughout the technical skills and project descriptions. The inclusion of quantifiable achievements and clear formatting makes it highly parsable. However, adding a professional summary would significantly boost its initial keyword matching performance and overall impact for target roles."
     }
+export const dataJobSearch = {
+  summary:
+    "Kumar is a highly promising final-year CSE student from IIT BHU, demonstrating a robust foundation in full-stack development, backend systems, and applied AI/ML. With significant internship experience and a strong competitive programming background, he is well-equipped to tackle complex technical challenges and contribute to scalable, high-performance software solutions across various domains.",
+  jobs: [
+    {
+      title: "Full-stack Software Engineer",
+      company: "Product companies, Tech startups, Growth-stage companies",
+      matchScore: 95,
+      location: "Hybrid / On-site / Remote",
+      type: "Full-time",
+      skills: [
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "AWS",
+        "Docker",
+        "RESTful APIs",
+        "JavaScript",
+        "Scalability",
+      ],
+      whyMatch:
+        "Directly aligned with his AlgoUniversity internship, where he developed and deployed a full-stack online coding platform, designed RESTful APIs, implemented authentication, and handled horizontal scaling using the MERN stack and related technologies.",
+      applyTip:
+        "Highlight the end-to-end responsibility and quantifiable impact (e.g., 30% user engagement, >95% reduced unauthorized requests) of your full-stack projects in your cover letter and project descriptions.",
+    },
+    {
+      title: "AI/ML Engineer (Software Focus)",
+      company:
+        "AI/ML product companies, R&D divisions, Tech startups leveraging AI",
+      matchScore: 90,
+      location: "Hybrid / On-site",
+      type: "Full-time",
+      skills: [
+        "Python",
+        "Deep Learning",
+        "Computer Vision",
+        "NLP",
+        "Reinforcement Learning",
+        "AWS",
+        "Docker",
+        "C++",
+        "Streamlit",
+      ],
+      whyMatch:
+        "Strong project experience includes an AI-powered code review module, NLP-based summarization, an end-to-end video analytics pipeline with DeepFace/YOLO/DeepSORT, and implementing deep RL algorithms, demonstrating both ML expertise and the ability to integrate ML models into software systems.",
+      applyTip:
+        "Emphasize the deployment and integration aspects of your ML projects, showcasing how you moved models from research to production, such as the 'agentic AI application deployed on Streamlit'.",
+    },
+    {
+      title: "Backend Software Engineer",
+      company: "E-commerce, FinTech, SaaS companies, Data-intensive platforms",
+      matchScore: 88,
+      location: "Hybrid / On-site / Remote",
+      type: "Full-time",
+      skills: [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "PostgreSQL",
+        "AWS EC2",
+        "Docker",
+        "NGINX",
+        "RESTful APIs",
+        "Java",
+        "Python",
+        "System Design",
+      ],
+      whyMatch:
+        "Demonstrated expertise in designing and optimizing RESTful APIs, building secure code execution engines with Docker on AWS EC2, implementing JWT authentication, and ensuring horizontal scalability via NGINX for high-traffic systems.",
+      applyTip:
+        "Focus on the system design challenges you addressed (e.g., secure code execution, horizontal scaling for 3x concurrent traffic) and how your backend solutions contributed to robust and performant systems.",
+    },
+    {
+      title: "Frontend Developer (React Specialist)",
+      company: "Product-led companies, Design-focused startups, SaaS providers",
+      matchScore: 85,
+      location: "Hybrid / On-site / Remote",
+      type: "Full-time",
+      skills: [
+        "React",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "TailwindCSS",
+        "UI/UX",
+        "Jest",
+        "State Management",
+        "Modular Design",
+      ],
+      whyMatch:
+        "Developed modular React applications for UI-assessment checklists and interactive analytics dashboards, focusing on sequential validation, state management, unit testing (Jest), and improving review efficiency and user experience.",
+      applyTip:
+        "Create a dedicated portfolio or link to live demos of your React projects, explicitly detailing your approach to UI/UX, component modularization, and performance optimizations.",
+    },
+    {
+      title: "Junior Cloud/DevOps Engineer",
+      company:
+        "Cloud service providers, SaaS companies, Large-scale tech infrastructure",
+      matchScore: 80,
+      location: "Hybrid / On-site",
+      type: "Full-time",
+      skills: [
+        "Docker",
+        "AWS EC2",
+        "NGINX",
+        "Docker Compose",
+        "Linux",
+        "CI/CD (conceptual)",
+        "Monitoring (conceptual)",
+        "Cloud Infrastructure",
+      ],
+      whyMatch:
+        "Hands-on experience building a secure code execution engine using Docker on AWS EC2 and implementing horizontal scaling with Docker Compose and NGINX indicates a strong foundational understanding of containerization, cloud deployment, and infrastructure for scalable applications.",
+      applyTip:
+        "Gain further exposure to specific CI/CD tools (e.g., GitHub Actions, Jenkins) and container orchestration (e.g., Kubernetes basics) to bolster your profile, and highlight your understanding of infrastructure as code principles.",
+    },
+  ],
+};

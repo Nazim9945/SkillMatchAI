@@ -1,9 +1,9 @@
 import express, { Router } from 'express'
-import { authMiddleWare } from '../middleware/authMiddleware'
-import {ResumeAnalyser} from '../controller/ResumeAnalyser'
-import { ResumeBuilder } from '../controller/ResumeBuilder'
-import { JobSearch } from '../controller/JobSearch'
-import { InterviewPrep } from '../controller/InterviewPrep'
+import { authMiddleWare } from '../middleware/authMiddleware.js'
+import {ResumeAnalyser} from '../controller/ResumeAnalyser.js'
+import { ResumeBuilder } from '../controller/ResumeBuilder.js'
+import { JobSearch } from '../controller/JobSearch.js'
+import { InterviewPrep } from '../controller/InterviewPrep.js'
 const router:Router=express.Router()
 
 router.post('/analyse',authMiddleWare,ResumeAnalyser)

@@ -145,6 +145,14 @@ export const scoreBar = (s: number) =>{
    low: "text-emerald-400",
  };
  export const prioEmoji = { high: "🔴", medium: "🟡", low: "🟢" };
+ export const matchColor = (s: number) =>
+   s >= 80 ? "text-emerald-400" : s >= 60 ? "text-amber-400" : "text-red-400";
+export const matchBg = (s: number) =>
+  s >= 80
+    ? "bg-emerald-500/10 border-emerald-500/25"
+    : s >= 60
+      ? "bg-amber-500/10 border-amber-500/25"
+      : "bg-red-500/10 border-red-500/25";
 
 
  export function downloadReport(result: Analysis) {

@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import TryCatch from "../middleware/TryCatch";
+import TryCatch from "../middleware/TryCatch.js";
 import { IUserReq } from "../middleware/authMiddleware";
 import { prisma } from "../lib/prisma";
 import { ai } from "../config/googleConfig";

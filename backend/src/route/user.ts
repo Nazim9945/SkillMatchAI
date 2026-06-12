@@ -1,7 +1,7 @@
 import express, { Router } from "express";
-import { auth } from "../controller/auth";
-import { profile } from "../controller/profile";
-import { authMiddleWare } from "../middleware/authMiddleware";
+import { auth } from "../controller/auth.js";
+import { profile } from "../controller/profile.js";
+import { authMiddleWare } from "../middleware/authMiddleware.js";
 const router: Router = express.Router();
 
 router.post("/login", auth);

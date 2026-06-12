@@ -7,7 +7,7 @@ import { HiLightningBolt } from "react-icons/hi";
 
 const AccountPage = () => {
     const {user,LogoutUser}=useContextData()
-   const val=user?.freeRequestsUsed || 0
+   const val=user?.freeRequest || 0
    const widthVal=` ${(val / 3) * 100}%`
     const handleLogout=async()=>{
        LogoutUser()
@@ -44,7 +44,7 @@ const AccountPage = () => {
             <div className="flex flex-col gap-2 justify-start">
               <p className="text-xl font-bold">Free Plan</p>
               <p className="capitalize text-sm text-gray-900/60">
-                2 of 3 free request are remaining
+                {val} of 3 free request are remaining
               </p>
             </div>
           </div>
@@ -58,7 +58,7 @@ const AccountPage = () => {
         <div className="w-full px-6 py-4 rounded-lg">
           <div className="flex justify-between">
             <p>Free Request Used</p>
-            <p>1/3</p>
+            <p>{val}/3</p>
           </div>
           <div className="w-full relative border h-1 bg-gray-500/20 rounded-full">
             <div

@@ -14,7 +14,7 @@ interface User {
   name: string;
   email: string;
   image: string;
-  freeRequestsUsed: number;
+  freeRequest: number;
 }
 interface AppContext {
   user: User | null;
