@@ -1,10 +1,11 @@
 import { matchBg, matchColor, toBase64 } from "@/helper/utils";
 import axios from "axios";
-import { ChevronRight, FileText, Loader2, UploadIcon, X } from "lucide-react";
+import { ChevronRight, FileText, Loader2, Plus, UploadIcon, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useRef, useState, type ChangeEvent } from "react";
 import { toast } from "sonner";
 import {dataJobSearch as data} from '@/helper/constantData'
+import ToastCustom from "@/helper/ToastCustom";
 
 
 
@@ -15,10 +16,56 @@ const JobFind = () => {
   const [mode,setMode]=useState<"manual" | "resume">("manual")
   const fileRef=useRef<HTMLInputElement | null>(null)
   const[error,setError]=useState("")
-  const[result,setResult]=useState<any>(data)
+  const[result,setResult]=useState<any>()
   const [loading,setLoading]=useState(false)
   const[file,setFile]=useState<File | null>(null)
-  const  jobSearchHandler=async(file:File)=>{
+  const [skill, setSkill] = useState<string>("");
+  const [skills, setSkills] = useState<string[]>([]);
+  const[experience,setExperience]=useState("")
+
+
+  const handlerManualSearch=async()=>{
+    
+    if(skills.length<0 || !experience.trim()){
+     <ToastCustom text="Skills and Experience Required!!"/>
+      return;
+    }
+     setLoading(true);
+     try {
+      
+       const res = await axios.post(
+         "http://localhost:3000/api/ai/jobsearch",
+         {
+           
+           mode,
+           skills,
+           experience:experience.trim()
+           
+         },
+         { withCredentials: true },
+       );
+
+       console.log("data: ", res.data);
+       setLoading(false);
+       setResult(res.data.data);
+       <ToastCustom text="Successfully Recieved Result 🎉"/>
+       
+     } catch (error: any) {
+       console.log(error);
+       setError(
+         error?.response?.data?.message ||
+           "Job Search Failed. Please try again",
+       );
+       setLoading(false);
+       <ToastCustom text="Failed 🥲" />;
+     }
+
+  }
+  const  jobSearchHandler=async(file:File | null)=>{
+    if(!file){
+      <ToastCustom text="Please upload your resume to continue..."/>
+      return
+    }
     setLoading(true)
     try {
       const pdf = await toBase64(file);
@@ -34,12 +81,14 @@ const JobFind = () => {
       console.log("data: ", res.data);
       setLoading(false);
       setResult(res.data.data);
+      setFile(null)
     } catch (error: any) {
       console.log(error);
       setError(
         error?.response?.data?.message || "Job Search Failed. Please try again",
       );
       setLoading(false);
+      setFile(null)
     }
   }
   const handleFileChange=async(e:ChangeEvent<HTMLInputElement,HTMLInputElement>)=>{
@@ -81,6 +130,23 @@ const JobFind = () => {
             upload resume
           </button>
         </motion.div>
+        {error  && (
+          
+            <div className="relative bg-red-800/30 text-gray-900/60 rounded-md text-sm w-[70%] mx-auto shadow-xl shadow-amber-900/40 p-3 mb-4">
+              {error}
+              <div
+                className="absolute -right-2  w-2 h-2 rounded-full p-3 -top-2 bg-black/70 hover:bg-black cursor-pointer active:scale-90"
+                onClick={() => {
+                  setError("");
+                }}
+              >
+                <X
+                  size={"20px"}
+                  className="text-white  absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] inset-0"
+                />
+              </div>
+            </div>
+        )}
         {mode === "resume" && (
           <>
             <input
@@ -89,22 +155,6 @@ const JobFind = () => {
               className="hidden"
               onChange={handleFileChange}
             />
-            {error && (
-              <div className="relative bg-red-800/30 text-gray-900/60 rounded-md text-sm w-[70%] mx-auto shadow-xl shadow-amber-900/40 p-3 mb-4">
-                {error}
-                <div
-                  className="absolute -right-2  w-2 h-2 rounded-full p-3 -top-2 bg-black/70 hover:bg-black cursor-pointer active:scale-90"
-                  onClick={() => {
-                    setError("");
-                  }}
-                >
-                  <X
-                    size={"20px"}
-                    className="text-white  absolute left-1/2 top-1/2 translate-x-[-50%] translate-y-[-50%] inset-0"
-                  />
-                </div>
-              </div>
-            )}
             <button
               disabled={loading}
               // onDrop={onDrop}
@@ -134,19 +184,90 @@ const JobFind = () => {
                 <p className="text-sm text-gray-600/40">PDF only 💠 max 5MB</p>
               </div>
             </button>
-            {!result && file && (
-              <button
-                className=" py-2 px-4 rounded-md text-center shadow active:scale-90 mt-2 w-[70%] mx-auto bg-neutral-200 cursor-pointer"
-                onClick={() => jobSearchHandler(file)}
-                disabled={loading}
-              >
-                Search Job
-              </button>
-            )}
           </>
         )}
 
-        {mode === "manual" && <></>}
+        {mode === "manual" && (
+          <div className="w-[70%] bg-cyan-200  flex flex-col gap-3 p-3 rounded-md shadow mx-auto">
+            <div className="w-full flex flex-col gap-2">
+              <p className="uppercase text-gray-400">Yours Skills</p>
+              <div className="flex gap-2">
+                <input
+                  className="flex w-[90%] rounded-md py-2 px-3 bg-white/80 text-gray-400"
+                  type="text"
+                  value={skill}
+                  placeholder="eg.React, Python, Docker..."
+                  onChange={(e) => setSkill(e.target.value)}
+                  onKeyDown={(e) => {
+                    console.log(e.target);
+                    if (e.key === "Enter" && skill) {
+                      setSkills((prev) => [...prev, skill]);
+                      setSkill("");
+                    }
+                    return;
+                  }}
+                />
+                <button
+                  onClick={() => {
+                    if (skill) {
+                      setSkills((prev) => [...prev, skill]);
+                    }
+                    setSkill("");
+                    return;
+                  }}
+                  className="rounded-md bg-blue-400 border py-2 px-3 active:scale-95 flex items-center justify-center"
+                >
+                  <Plus className="mr-px" /> Add
+                </button>
+              </div>
+              {skills.length > 0 && (
+                <div className="mt-1 flex gap-2 flex-wrap">
+                  {skills.map((s) => {
+                    return (
+                      <div
+                        key={s}
+                        className="py-2 px-3 rounded-md flex items-center justify-center gap-2 bg-blue-300"
+                      >
+                        <text className="capitalize">{s}</text>
+
+                        <X
+                          className="cursor-pointer"
+                          size={"15px"}
+                          onClick={() => {
+                            setSkills((prev) => {
+                              prev = prev.filter((p) => p !== s);
+                              return prev;
+                            });
+                          }}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+            <p className="uppercase text-gray-400">Experience & Background</p>
+            <textarea
+              rows={4}
+              onChange={(e) => setExperience(e.target.value)}
+              className="bg-white/70 p-2 rounded-md"
+            ></textarea>
+          </div>
+        )}
+
+        {!result && !loading && (
+          <button
+            disabled={loading}
+            onClick={
+              mode === "manual"
+                ? handlerManualSearch
+                : () => jobSearchHandler(file)
+            }
+            className="w-[70%] mx-ato py-2 px-4 text-center bg-blue-500 mt-5 rounded-md shadow active:scale-95 cursor-pointer"
+          >
+            Search Job
+          </button>
+        )}
         {loading && (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
             <Loader2 size={36} className="text-gray-600/40 animate-spin" />
@@ -158,12 +279,8 @@ const JobFind = () => {
         {result && !loading && (
           <div className="flex flex-col gap-4 mt-10 mb-5">
             <div className="p-5 border rounded-md shadow">
-              <p className="text-xs  uppercase tracking-widest mb-2">
-                Summary
-              </p>
-              <p className="text-sm  leading-relaxed">
-                {result.summary}
-              </p>
+              <p className="text-xs  uppercase tracking-widest mb-2">Summary</p>
+              <p className="text-sm  leading-relaxed">{result.summary}</p>
             </div>
 
             {result.jobs.map((job, i) => (
