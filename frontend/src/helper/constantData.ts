@@ -180,3 +180,69 @@ export const dataJobSearch = {
     },
   ],
 };
+export const  dataPrep={
+    "role": "Senior Full-stack Engineer",
+    "round": "Technical Interview",
+    "questions": [
+        {
+            "id": 1,
+            "question": "Explain the concept of the React Virtual DOM. How does it work internally, and what benefits does it offer over directly manipulating the browser DOM?",
+            "hint": "A good answer should cover the reconciliation process and its impact on application performance.",
+            "category": "Frontend/Concepts"
+        },
+        {
+            "id": 2,
+            "question": "You've used TypeScript with React and Node.js. Discuss a specific scenario where TypeScript significantly helped you prevent a bug or improve code maintainability in a large application, providing details on the type definitions or features you leveraged.",
+            "hint": "Focus on a practical application of TypeScript's advanced features beyond basic type declarations, such as discriminated unions or utility types.",
+            "category": "Language/Concepts"
+        },
+        {
+            "id": 3,
+            "question": "Considering your experience with Next.js, describe the different data fetching strategies (e.g., `getServerSideProps`, `getStaticProps`, client-side fetching) and articulate when you would choose each for optimal performance and user experience.",
+            "hint": "A good answer will weigh the trade-offs between static generation, server-side rendering, and client-side rendering based on content needs and update frequency.",
+            "category": "Framework/Frontend"
+        },
+        {
+            "id": 4,
+            "question": "In your Stickerizz project, you implemented a background worker for heavy tasks. How would you architect this worker to ensure tasks are processed reliably, even if the worker process crashes, and how would you handle retries or error reporting?",
+            "hint": "Discuss message queues, idempotency, persistent storage for task state, and monitoring strategies for robust background processing.",
+            "category": "System Design/Concepts"
+        },
+        {
+            "id": 5,
+            "question": "You listed WebRTC as a skill and mentioned real-time collaboration. Without diving into low-level WebRTC APIs, explain the high-level architecture required to build a peer-to-peer real-time communication application, including the crucial role of signaling servers.",
+            "hint": "Focus on how peers discover each other, exchange connection information (SDPs and ICE candidates), and establish a direct connection.",
+            "category": "System Design/Concepts"
+        },
+        {
+            "id": 6,
+            "question": "The Stickerizz project mentions 'Moore-Neighbor Tracing' for vector cut paths. Can you explain the core idea behind a contour tracing algorithm like Moore-Neighbor, and how you adapted it to generate precise vector cut paths from a raster image?",
+            "hint": "Describe the pixel traversal logic (e.g., starting point, neighbor checking, boundary following) and how it translates to vector data (e.g., line segments or Bezier curves) for cutting machines.",
+            "category": "DSA/Algorithm"
+        },
+        {
+            "id": 7,
+            "question": "You used Docker and Nginx for deployment. Outline a comprehensive CI/CD pipeline for a full-stack Next.js and Node.js application, from code commit to production deployment, explaining the key stages and tools involved.",
+            "hint": "Cover stages like linting, testing, building front-end and back-end artifacts, creating and pushing Docker images, and deploying to a server using Nginx as a reverse proxy.",
+            "category": "DevOps/Concepts"
+        },
+        {
+            "id": 8,
+            "question": "Imagine you are building a new feature for the 'deal evaluation system' that requires complex real-time updates and notifications across multiple users. How would you leverage your Node.js backend, WebSockets, and database (MongoDB/Prisma) to implement this efficiently and scalably?",
+            "hint": "Discuss Pub/Sub patterns, state management on the server, efficient database queries or change streams, and potential scaling considerations for WebSockets.",
+            "category": "System Design/Backend"
+        },
+        {
+            "id": 9,
+            "question": "Discuss common performance bottlenecks in a typical React/Next.js application and outline at least three specific strategies you'd employ to identify and resolve them, referencing tools or techniques.",
+            "hint": "Cover aspects like bundle size optimization, unnecessary re-renders, efficient API call patterns, image optimization, and using profiling tools.",
+            "category": "Frontend/Performance"
+        },
+        {
+            "id": 10,
+            "question": "Design a system for generating unique, short URLs (like bit.ly) that can handle a high volume of requests, ensures uniqueness, and maintains high availability. Discuss potential challenges and how you would address them.",
+            "hint": "Consider hashing algorithms, collision resolution strategies, database indexing, distributed ID generation, and strategies for system scalability and fault tolerance.",
+            "category": "System Design/DSA"
+        }
+    ]
+}

@@ -31,3 +31,14 @@ export interface Analysis {
   strengths: string[];
   summary: string;
 }
+export interface Question {
+  id: number;
+  question: string;
+  hint: string;
+  category: string;
+}
+export interface InterviewData {
+  role: string;
+  round: string;
+  questions: Question[];
+}

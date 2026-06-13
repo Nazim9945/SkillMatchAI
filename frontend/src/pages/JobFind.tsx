@@ -1,10 +1,9 @@
-import { matchBg, matchColor, toBase64 } from "@/helper/utils";
+import { matchColor, toBase64 } from "@/helper/utils";
 import axios from "axios";
 import { ChevronRight, FileText, Loader2, Plus, UploadIcon, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useRef, useState, type ChangeEvent } from "react";
 import { toast } from "sonner";
-import {dataJobSearch as data} from '@/helper/constantData'
 import ToastCustom from "@/helper/ToastCustom";
 
 
