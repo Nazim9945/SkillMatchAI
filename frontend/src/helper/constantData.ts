@@ -246,3 +246,115 @@ export const  dataPrep={
         }
     ]
 }
+
+export const dataResumeImprove = {
+  name: "Israr Khan",
+  email: "isrark005@gmail.com",
+  phone: "+91 8879880811",
+  location: "Mumbai, India",
+  linkedin: "",
+  summary:
+    "Highly accomplished Full-Stack Developer with a robust front-end specialization, adept at crafting intuitive, visually appealing, and high-performance user experiences. Expert in leveraging modern web technologies including React, Node.js, and TypeScript to architect and deliver scalable solutions. Proven track record in leading end-to-end feature development, optimizing product interactions, and seamlessly integrating backend systems to meet real user needs and business objectives.",
+  experience: [
+    {
+      title: "Founding Fullstack Engineer",
+      company: "TAG Capital",
+      location: "",
+      startDate: "December 2024",
+      endDate: "Present",
+      bullets: [
+        "Led the end-to-end frontend experience, defining user flows, shaping product interactions, and collaborating with backend teams to develop and integrate APIs, ensuring alignment with user needs and business objectives.",
+        "Partnered with product and AI teams to design and implement a comprehensive deal evaluation system, driving features from concept to production with a strong emphasis on usability, scalability, and real-time collaboration.",
+      ],
+    },
+    {
+      title: "Front-end Developer (part-time)",
+      company: "Cappsule",
+      location: "",
+      startDate: "June 2024",
+      endDate: "July 2025",
+      bullets: [],
+    },
+    {
+      title: "Front-end Developer",
+      company: "Dream Bridge",
+      location: "",
+      startDate: "February 2024",
+      endDate: "November 2024",
+      bullets: [],
+    },
+    {
+      title: "WordPress Developer",
+      company: "Nexus Marketing Agency",
+      location: "",
+      startDate: "August 2023",
+      endDate: "November 2023",
+      bullets: [],
+    },
+    {
+      title: "UI Developer",
+      company: "The Dreamer Designs",
+      location: "",
+      startDate: "September 2021",
+      endDate: "July 2023",
+      bullets: [],
+    },
+  ],
+  education: [
+    {
+      degree: "Bachelor of Management Studies",
+      school: "Oriental College of Commerce & Management, Mumbai University",
+      location: "Mumbai, India",
+      year: "2020",
+      gpa: "",
+    },
+  ],
+  skills: {
+    technical: [
+      "React",
+      "TypeScript",
+      "Redux Toolkit",
+      "Tailwind CSS",
+      "CSS Animations",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Prisma",
+      "REST APIs",
+      "WebSockets",
+      "WebRTC",
+      "Docker",
+      "Nginx",
+      "CI/CD",
+      "Git",
+      "Vite",
+      "Webpack",
+      "WordPress",
+      "WooCommerce",
+      "Webhooks",
+      "PostgreSQL",
+      "Canvas API",
+      "SVG Processing",
+      "Chart.js",
+      "GitHub API",
+      "JavaScript",
+    ],
+    soft: [],
+  },
+  projects: [
+    {
+      name: "Stickerizz - Custom Sticker Creation Platform",
+      description:
+        "Engineered and deployed 'Stickerizz,' a full-stack custom sticker creation and ordering platform. Leveraged React, TypeScript, Node.js, Express, PostgreSQL, Prisma, Tailwind CSS, Canvas API, SVG Processing, and Docker to enable users to design stickers, auto-fill printable sheets, and generate production-ready vector cut lines. Implemented advanced features like Moore-Neighbor Tracing for accurate cut path generation, a browser-based editor with design saving, an automated layout system for efficient packing, and a background worker to maintain app responsiveness. Integrated WordPress via webhooks for streamlined order flow and containerized the application with CI/CD pipelines and Nginx for robust deployment, significantly enhancing user design capabilities and operational efficiency.",
+      link: "",
+    },
+    {
+      name: "GitHub Profile Comparison Web App",
+      description:
+        "Developed a GitHub Profile Comparison Web App that allows users to analyze and compare GitHub profiles by username. Utilized ReactJS, Chart.js, GitHub API, Canvas, TailwindCSS, and JavaScript to fetch and visualize commit data through interactive graphs and generate humorous memes, offering an engaging way to compare developer activity.",
+      link: "",
+    },
+  ],
+  certifications: [],
+};

@@ -11,6 +11,7 @@ import ToastCustom from "@/helper/ToastCustom";
 
 
 
+
 const JobFind = () => {
   const [mode,setMode]=useState<"manual" | "resume">("manual")
   const fileRef=useRef<HTMLInputElement | null>(null)
@@ -334,6 +335,10 @@ const JobFind = () => {
             ))}
           </div>
         )}
+
+
+
+
       </div>
     </>
   );
