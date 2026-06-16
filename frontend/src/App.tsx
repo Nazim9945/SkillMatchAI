@@ -8,6 +8,8 @@ import ResumeAnalyser from "./pages/ResumeAnalyser";
 import InterviewPrep from "./pages/InterviewPrep";
 import JobFind from "./pages/JobFind";
 import ResumeBuilder from "./pages/ResumeBuilder";
+import ProtectedRoutes from "./components/ProtectedRoutes";
+import PublicRoutes from "./components/PublicRoutes";
 
 
 function App() {
@@ -19,17 +21,33 @@ function App() {
   }
   return (
     <>
-      
-        <Navbar />
-      
+      <Navbar />
+
       <Routes>
         <Route path="/" element={<Homepage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/account" element={<AccountPage />} />
-        <Route path="/resume-analyser" element={<ResumeAnalyser />} />
-        <Route path="/resume-builder" element={<ResumeBuilder />} />
-        <Route path="/job-search" element={<JobFind />} />
-        <Route path="/prep" element={<InterviewPrep />} />
+        <Route element={<PublicRoutes />}>
+          <Route path="/login" element={<LoginPage />} />
+        </Route>
+
+        <Route element={<ProtectedRoutes />}>
+          <Route path="/account" element={<AccountPage />} />
+        </Route>
+
+        <Route element={<ProtectedRoutes />}>
+          <Route path="/resume-analyser" element={<ResumeAnalyser />} />
+        </Route>
+
+        <Route element={<ProtectedRoutes />}>
+          <Route path="/resume-builder" element={<ResumeBuilder />} />
+        </Route>
+
+        <Route element={<ProtectedRoutes />}>
+          <Route path="/job-search" element={<JobFind />} />
+        </Route>
+
+        <Route element={<ProtectedRoutes />}>
+          <Route path="/prep" element={<InterviewPrep />} />
+        </Route>
       </Routes>
     </>
   );

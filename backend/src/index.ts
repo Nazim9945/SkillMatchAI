@@ -7,8 +7,8 @@ import cors from "cors";
 import morgan from "morgan";
 import userRoutes from "./route/user.js";
 import aiRoutes from "./route/ai.js";
+import paymentRoutes from "./route/payment.js";
 const app = express();
-app.use(express.json({ limit: "10mb" }));
 if (process.env.NODE_ENV === "development") app.use(morgan("dev"));
 const frontendOrigin = process.env.FRONTEND_URL || "http://localhost:5173";
 app.use(
@@ -17,6 +17,8 @@ app.use(
     origin: frontendOrigin,
   }),
 );
+app.use("/api/payment",express.raw({type:'application/json'}),paymentRoutes)
+app.use(express.json({ limit: "10mb" }));
 app.use(cookieParser());
 
 const PORT = process.env.PORT;

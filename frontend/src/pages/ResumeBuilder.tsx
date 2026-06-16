@@ -1,13 +1,87 @@
 import { dataResumeImprove } from "@/helper/constantData";
 import ToastCustom from "@/helper/ToastCustom";
-import type { ResumeData } from "@/helper/types";
+import type { Education, Experience, Project, ResumeData } from "@/helper/types";
 import { generateResumePDF, toBase64 } from "@/helper/utils";
 import axios from "axios";
-import { Download, FileText, Loader2, UploadIcon, X } from "lucide-react";
+import { ChevronDown, ChevronUp, Download, FileText, Loader2, Plus, Trash, UploadIcon, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useRef, useState, type ChangeEvent } from "react";
 
 
+
+
+const blankExp = (): Experience => ({
+  title: "",
+  company: "",
+  location: "",
+  startDate: "",
+  endDate: "",
+  bullets: [""],
+});
+const blankEdu = (): Education => ({
+  degree: "",
+  school: "",
+  location: "",
+  year: "",
+  gpa: "",
+});
+
+const blankProj = (): Project => ({ name: "", description: "", link: "" });
+
+
+
+
+
+const Field = ({ label, value, onChange, placeholder, textarea }: any) => (
+  <div className="flex flex-col gap-1.5">
+    <label className="text-xs  uppercase tracking-widest">{label}</label>
+    {textarea ? (
+      <textarea
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        rows={3}
+        className="border rounded-md py-2 px-4 bg-neutral-50"
+      />
+    ) : (
+      <input
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="border rounded-md py-2 px-4 bg-neutral-50"
+      />
+    )}
+  </div>
+);
+
+
+
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(true);
+  return (
+    <div className="">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex items-center justify-between px-4 py-4 mt-2 mb-2 text-left bg-cyan-500/40 rounded-md uppercase"
+
+      >
+        <span className="font-semibold">{title}</span>
+        {open ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+      </button>
+      {open && (
+        <div className="flex flex-col gap-4  border-gray-500/40 border-2 p-4 rounded-md">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
 const ResumeBuilder = () => {
    const [mode, setMode] = useState<"manual" | "improve">("manual");
    const [file, setFile] = useState<File | null>(null);
@@ -16,23 +90,34 @@ const ResumeBuilder = () => {
    const [error, setError] = useState("");
    const fileRef = useRef<HTMLInputElement>(null);
 
-    // const [basics, setBasics] = useState({
-    //   name: "",
-    //   email: "",
-    //   phone: "",
-    //   location: "",
-    //   linkedin: "",
-    // });
+    const [basics, setBasics] = useState({
+      name: "",
+      email: "",
+      phone: "",
+      location: "",
+      linkedin: "",
+    });
 
-    // const [summary, setSummary] = useState("");
-    // const [experience, setExp] = useState<Experience[]>([blankExp()]);
-    // const [education, setEdu] = useState<Education[]>([blankEdu()]);
-    // const [techSkills, setTech] = useState("");
-    // const [softSkills, setSoft] = useState("");
-    // const [projects, setProjects] = useState<Project[]>([blankProj()]);
-    // const [certs, setCerts] = useState("");
+    const [summary, setSummary] = useState("");
+    const [experience, setExp] = useState<Experience[]>([blankExp()]);
+    const [education, setEdu] = useState<Education[]>([blankEdu()]);
+    const [techSkills, setTech] = useState("");
+    const [softSkills, setSoft] = useState("");
+    const [projects, setProjects] = useState<Project[]>([blankProj()]);
+    const [certs, setCerts] = useState("");
 
-
+function updateExp(i: number, key: keyof Experience, val: any) {
+  setExp((p) => p.map((e, idx) => (idx === i ? { ...e, [key]: val } : e)));
+}
+function updateButtet(ei: number, bi: number, val: string) {
+  setExp((p) =>
+    p.map((e, i) =>
+      i === ei
+        ? { ...e, bullets: e.bullets.map((b, j) => (j === bi ? val : b)) }
+        : e,
+    ),
+  );
+}
      const handleFileChange=async(e:ChangeEvent<HTMLInputElement,HTMLInputElement>)=>{
         const file = e.target.files?.[0];
     
@@ -48,8 +133,61 @@ const ResumeBuilder = () => {
        
         
       }
-      const handlerManualBuild=async()=>{
-        console.log("manual build called")
+      async function handlerManualBuild() {
+        setError("");
+        setResult(null);
+        if (mode === "improve" && !file) {
+          return setError("Please upload your resume pdf.");
+        }
+
+        if (mode === "manual" && !basics.name.trim()) {
+          return setError("Please Enter your name");
+        }
+        setLoading(true);
+        try {
+          let payload: any = { mode };
+          if (mode === "manual") {
+            payload.formData = {
+              ...basics,
+              summary,
+              experience,
+              education,
+              skills: {
+                technical: techSkills
+                  .split(",")
+                  .map((s) => s.trim())
+                  .filter(Boolean),
+                soft: softSkills
+                  .split(",")
+                  .map((s) => s.trim())
+                  .filter(Boolean),
+              },
+              projects,
+              certifications: certs
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean),
+            };
+          } else {
+            payload.pdfBase64 = await toBase64(file!);
+          }
+
+          const { data } = await axios.post(
+            `http://localhost:3000/api/ai/build`,
+           payload,
+            {
+              withCredentials:true
+            },
+          );
+
+          setResult(data);
+          <ToastCustom text="Your resume is ready to go 🎉"/>
+
+        } catch (error: any) {
+          setError(error?.response?.data?.message || "Failed to build resume");
+        } finally {
+          setLoading(false);
+        }
       }
       const handlerResumeImprove=async(file:File | null)=>{
            if (!file) {
@@ -159,6 +297,334 @@ const ResumeBuilder = () => {
             </button>
           </>
         )}
+
+        {mode === "manual" && (
+          <div className="bg-white w-full p-4 rounded-md">
+            <Section title="Personal Details">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 ">
+                <Field
+                  label="Full Name"
+                  value={basics.name}
+                  onChange={(v: string) =>
+                    setBasics((p) => ({ ...p, name: v }))
+                  }
+                  placeholder="John Doe"
+                />
+                <Field
+                  label="Email"
+                  value={basics.email}
+                  onChange={(v: string) =>
+                    setBasics((p) => ({ ...p, email: v }))
+                  }
+                  placeholder="John@Doe.com"
+                />
+                <Field
+                  label="Phone"
+                  value={basics.phone}
+                  onChange={(v: string) =>
+                    setBasics((p) => ({ ...p, phone: v }))
+                  }
+                  placeholder="+91 1234567890"
+                />
+                <Field
+                  label="Location"
+                  value={basics.location}
+                  onChange={(v: string) =>
+                    setBasics((p) => ({ ...p, location: v }))
+                  }
+                  placeholder="Ranchi, 812345"
+                />
+                <Field
+                  label="Linkedin Url"
+                  value={basics.linkedin}
+                  onChange={(v: string) =>
+                    setBasics((p) => ({ ...p, linkedin: v }))
+                  }
+                  placeholder="linkedin.com/in/msd"
+                />
+                <Field
+                  label="Professinal Summary (AI will enhance it)"
+                  value={summary}
+                  onChange={setSummary}
+                  placeholder="Brief summary of your experience and goals..."
+                  textarea
+                />
+              </div>
+            </Section>
+
+            <Section title="Work Experience">
+              {experience.map((exp, ei) => (
+                <div key={ei} className="flex flex-col gap-3 ">
+                  <div className="flex justify-between items-center">
+                    <span className="text-xs  uppercase tracking-widest">
+                      Position {ei + 1}
+                    </span>
+                    {experience.length > 1 && (
+                      <button
+                        onClick={() =>
+                          setExp((p) => p.filter((_, i) => i !== ei))
+                        }
+                        className="text-red-400/60 hover:text-red-400 transition-colors"
+                      >
+                        <Trash size={14} />
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <Field
+                      label="Job Title"
+                      value={exp.title}
+                      onChange={(v: string) => updateExp(ei, "title", v)}
+                      placeholder="Software Engineer"
+                    />
+                    <Field
+                      label="Company"
+                      value={exp.company}
+                      onChange={(v: string) => updateExp(ei, "company", v)}
+                      placeholder="Google"
+                    />
+                    <Field
+                      label="Location"
+                      value={exp.location}
+                      onChange={(v: string) => updateExp(ei, "location", v)}
+                      placeholder="Ranchi, jharkhand"
+                    />
+                    <Field
+                      label="Start Date"
+                      value={exp.startDate}
+                      onChange={(v: string) => updateExp(ei, "startDate", v)}
+                      placeholder="April 2026"
+                    />
+                    <Field
+                      label="End Date"
+                      value={exp.endDate}
+                      onChange={(v: string) => updateExp(ei, "endDate", v)}
+                      placeholder="April 2026"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <label className="text-xs uppercase tracking-widest">
+                      Key Achivements / Responsiblities
+                    </label>
+                    {exp.bullets.map((b, bi) => (
+                      <div key={bi} className="flex gap-2">
+                        <input
+                          value={b}
+                          onChange={(e) => updateButtet(ei, bi, e.target.value)}
+                          placeholder={`Bullet ${
+                            bi + 1
+                          } - start with an action verb`}
+                          className="input-field flex-1"
+                        />
+                        {exp.bullets.length > 1 && (
+                          <button
+                            onClick={() =>
+                              updateExp(
+                                ei,
+                                "bullets",
+                                exp.bullets.filter((_, j) => j !== bi),
+                              )
+                            }
+                            className="text-red-400/50 hover:text-red-400 transition-colors"
+                          >
+                            <Trash size={13} />
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                    <button
+                      onClick={() =>
+                        updateExp(ei, "bullets", [...exp.bullets, ""])
+                      }
+                      className="flex items-center justify-center rounded-md text-white/70 py-2 px-4 w-[20%]  cursor-pointer bg-blue-500"
+                    >
+                      <Plus size={10} /> Add Bullet
+                    </button>
+                  </div>
+                </div>
+              ))}
+
+              <button
+                onClick={() => setExp((p) => [...p, blankExp()])}
+                className="flex items-center justify-center rounded-md text-white/70 py-2 px-4 w-[20%]  cursor-pointer bg-blue-500"
+              >
+                <Plus size={10} /> Add Experience
+              </button>
+            </Section>
+
+            <Section title="Education">
+              {education.map((edu, ei) => (
+                <div key={ei} className="flex flex-col gap-3 p-4 ">
+                  <div className="flex justify-between items-center">
+                    <span className="text-xs  uppercase tracking-widest">
+                      Education {ei + 1}
+                    </span>
+                    {education.length > 1 && (
+                      <button
+                        onClick={() =>
+                          setEdu((p) => p.filter((_, i) => i !== ei))
+                        }
+                        className="text-red-400/60 hover:text-red-400 transition-colors"
+                      >
+                        <Trash size={14} />
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <Field
+                      label="Degree"
+                      value={edu.degree}
+                      onChange={(v: string) =>
+                        setEdu((p) =>
+                          p.map((e, i) => (i === ei ? { ...e, degree: v } : e)),
+                        )
+                      }
+                      placeholder="B.Tech CS"
+                    />
+                    <Field
+                      label="School"
+                      value={edu.school}
+                      onChange={(v: string) =>
+                        setEdu((p) =>
+                          p.map((e, i) => (i === ei ? { ...e, school: v } : e)),
+                        )
+                      }
+                      placeholder="IIT Bombay"
+                    />
+                    <Field
+                      label="Location"
+                      value={edu.location}
+                      onChange={(v: string) =>
+                        setEdu((p) =>
+                          p.map((e, i) =>
+                            i === ei ? { ...e, location: v } : e,
+                          ),
+                        )
+                      }
+                      placeholder="Mumbai, India"
+                    />
+                    <Field
+                      label="Year"
+                      value={edu.year}
+                      onChange={(v: string) =>
+                        setEdu((p) =>
+                          p.map((e, i) => (i === ei ? { ...e, year: v } : e)),
+                        )
+                      }
+                      placeholder="2026"
+                    />
+
+                    <Field
+                      label="GPA (optional)"
+                      value={edu.gpa}
+                      onChange={(v: string) =>
+                        setEdu((p) =>
+                          p.map((e, i) => (i === ei ? { ...e, gpa: v } : e)),
+                        )
+                      }
+                      placeholder="8.5/10"
+                    />
+                  </div>
+                </div>
+              ))}
+
+              <button
+                onClick={() => setEdu((p) => [...p, blankEdu()])}
+                className="flex items-center justify-center rounded-md text-white/70 py-2 px-4 w-[20%]  cursor-pointer bg-blue-500"
+              >
+                <Plus size={10} /> Add Education
+              </button>
+            </Section>
+
+            <Section title="skills">
+              <Field
+                label="Technical Skills (camma separated)"
+                value={techSkills}
+                onChange={setTech}
+                placeholder="React, Node.js ...."
+              />
+              <Field
+                label="Soft Skills (camma separated)"
+                value={softSkills}
+                onChange={setSoft}
+                placeholder="Leadership, problem solving ...."
+              />
+            </Section>
+
+            <Section title="Projects (Optional)">
+              {projects.map((proj, pi) => (
+                <div key={pi} className="flex flex-col gap-3 p-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-xs uppercase tracking-widest">
+                      Project {pi + 1}
+                    </span>
+                    {projects.length > 1 && (
+                      <button
+                        onClick={() =>
+                          setProjects((p) => p.filter((_, i) => i !== pi))
+                        }
+                        className="text-red-400/60 hover:text-red-400 transition-colors"
+                      >
+                        <Trash size={14} />
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <Field
+                      label="Project Name"
+                      value={proj.name}
+                      onChange={(v: string) =>
+                        setProjects((p) =>
+                          p.map((e, i) => (i === pi ? { ...e, name: v } : e)),
+                        )
+                      }
+                      placeholder="Ai saas app"
+                    />
+                    <Field
+                      label="Description"
+                      value={proj.description}
+                      onChange={(v: string) =>
+                        setProjects((p) =>
+                          p.map((e, i) =>
+                            i === pi ? { ...e, description: v } : e,
+                          ),
+                        )
+                      }
+                      placeholder="Built with react and node.js..."
+                      textarea
+                    />
+                    <Field
+                      label="Link (optional)"
+                      value={proj.link}
+                      onChange={(v: string) =>
+                        setProjects((p) =>
+                          p.map((e, i) => (i === pi ? { ...e, link: v } : e)),
+                        )
+                      }
+                      placeholder="github.com/pkc/project"
+                    />
+                  </div>
+                </div>
+              ))}
+
+              <button
+                onClick={() => setProjects((p) => [...p, blankProj()])}
+                className="flex items-center justify-center rounded-md text-white/70 py-2 px-4 w-[20%]  cursor-pointer bg-blue-500"
+              >
+                <Plus size={10} /> Add Project
+              </button>
+            </Section>
+
+            <Section title="Certifications (Optional)">
+              <Field
+                label="Certifications (comma seperated)"
+                value={certs}
+                onChange={setCerts}
+                placeholder="AWS Developer, Google Analytics...."
+              />
+            </Section>
+          </div>
+        )}
         {!result && !loading && (
           <button
             disabled={loading}
@@ -202,9 +668,7 @@ const ResumeBuilder = () => {
                   <p className="text-xs uppercase\ tracking-widest mb-2">
                     Summary
                   </p>
-                  <p className="text-sm leading-relaxed">
-                    {result.summary}
-                  </p>
+                  <p className="text-sm leading-relaxed">{result.summary}</p>
                 </div>
               )}
               {result.experience?.length > 0 && (
@@ -264,17 +728,13 @@ const ResumeBuilder = () => {
                   </p>
                   {result.skills.technical?.length > 0 && (
                     <p className=" text-xs mb-1">
-                      <span className="font-semibold">
-                        Technical:{" "}
-                      </span>
+                      <span className="font-semibold">Technical: </span>
                       {result.skills.technical.join(", ")}
                     </p>
                   )}
                   {result.skills.soft?.length > 0 && (
                     <p className=" text-xs mb-1">
-                      <span className=" font-semibold">
-                        Soft:{" "}
-                      </span>
+                      <span className=" font-semibold">Soft: </span>
                       {result.skills.soft.join(", ")}
                     </p>
                   )}
@@ -298,9 +758,7 @@ const ResumeBuilder = () => {
                           ""
                         )}
                       </p>
-                      <p className=" text-xs mt-1">
-                        {p.description}
-                      </p>
+                      <p className=" text-xs mt-1">{p.description}</p>
                     </div>
                   ))}
                 </div>

@@ -9,6 +9,7 @@ import {
 import axios from "axios";
 import { toast } from "sonner";
 import { useNavigate } from "react-router";
+import ToastCustom from "@/helper/ToastCustom";
 interface User {
   _id: string;
   name: string;
@@ -44,7 +45,7 @@ export const Provider = ({ children }: { children: ReactNode }) => {
       );
       setUser(res.data.user);
       setIsAuth(true);
-      toast.success("User Logged In", { position: "bottom-right" });
+      <ToastCustom text="User Logged In"/>
     } catch (error) {
       console.log(error);
       toast.error("Error While Login", { position: "bottom-right" });
@@ -64,7 +65,7 @@ export const Provider = ({ children }: { children: ReactNode }) => {
     setUser(null);
     setIsAuth(false);
 
-    toast("Logged Out", { position: "bottom-right" });
+    toast.success("Logged Out", { position: "bottom-right" });
     navigate('/')
   };
   useEffect(() => {

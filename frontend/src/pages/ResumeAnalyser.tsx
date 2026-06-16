@@ -24,6 +24,7 @@ const ResumeAnalyser = () => {
   const fileRef = useRef<HTMLInputElement | null>(null);
   const [result, setResult] = useState<Analysis | null>(null);
   const [error, setError] = useState("");
+  const [mode,setMode]=useState<"normal" | "roast">("normal")
 
   const [loading, setLoading] = useState(false);
   const onDrop = (e: React.DragEvent<HTMLButtonElement>) => {
@@ -50,6 +51,7 @@ const ResumeAnalyser = () => {
         "http://localhost:3000/api/ai/analyse",
         {
           pdf,
+          mode
         },
         { withCredentials: true },
       );
