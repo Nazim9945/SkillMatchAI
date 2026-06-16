@@ -15,9 +15,14 @@ import PublicRoutes from "./components/PublicRoutes";
 function App() {
   const {loading}=useContextData();
   if(loading){
-    return <div className="min-h-screen flex items-center justify-center text-red-900 text-3xl">
-      ...Loading
-    </div>
+    return (
+      <div className="min-h-screen flex   items-center justify-center text-red-900 text-2xl">
+        <div className="w-100 h-100 flex flex-col items-center justify-center gap-y-4 p-4">
+          <div className="border bg-blue-900  animate-bounce w-20 h-20 rounded-full"></div>
+          <div className="animate-pulse">Loading</div>
+        </div>
+      </div>
+    );
   }
   return (
     <>

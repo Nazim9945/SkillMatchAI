@@ -1,7 +1,4 @@
-
-
 import { plans } from "@/helper/utils";
-import axios from "axios";
 import { CheckCircle, Shield } from "lucide-react";
 
 
@@ -12,18 +9,19 @@ const Pricing = () => {
   const handleSubmit = async(plan:any) => {
     if (plan.price === "₹0") return;
       const monthplan = plan.price === "₹199" ? "month" : "6month";
-      try {
-        const res=await axios.post('http://localhost:3000/api/payment/checkoutSession',{
-          plan:monthplan
-        },{
-          withCredentials:true
-        })
-        const url=res.data.url
-       window.location.href = url;
-      } catch (error) {
-        console.log(error)
+      console.log(monthplan)
+      // try {
+      //   const res=await axios.post('http://localhost:3000/api/payment/checkoutSession',{
+      //     plan:monthplan
+      //   },{
+      //     withCredentials:true
+      //   })
+      //   const url=res.data.url
+      //  window.location.href = url;
+      // } catch (error) {
+      //   console.log(error)
         
-      }
+      // }
   };
   return (
     <section id="pricing" className="py-24 px-6 md:px-12 w-300 mx-auto">

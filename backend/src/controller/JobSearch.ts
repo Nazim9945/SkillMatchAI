@@ -24,13 +24,13 @@ export const JobSearch = TryCatch(async (req: IUserReq, res) => {
       message: "PDF is required",
     });
 
-  const user = await prisma.user.findFirst({
+  const isExist = await prisma.user.findFirst({
     where:{
         id:parseInt(id)
     }
   })
 
-  if (!user || !canMakeRequest(user)) {
+  if (!isExist || !canMakeRequest(isExist)) {
     return res.status(403).json({
       message: "Upgrade Your plan to continue",
     });
@@ -70,7 +70,7 @@ export const JobSearch = TryCatch(async (req: IUserReq, res) => {
     });
   }
 
-  if (!hasProAcess(user)) {
+  if (!hasProAcess(isExist)) {
     await prisma.user.update({
       where: {
         id: parseInt(id),
@@ -85,5 +85,6 @@ export const JobSearch = TryCatch(async (req: IUserReq, res) => {
 
  return res.status(200).json({
    data: jsonResponse,
+   user: isExist,
  });
 });

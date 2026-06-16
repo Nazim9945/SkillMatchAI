@@ -1,3 +1,4 @@
+import useContextData from "@/context/store";
 import ToastCustom from "@/helper/ToastCustom";
 import type { Question } from "@/helper/types";
 import { downloadInterview, toBase64 } from "@/helper/utils";
@@ -47,6 +48,7 @@ function QCard({ q }: { q: Question }) {
 
 
 const InterviewPrep = () => {
+  const {setUser}=useContextData()
   const[round,setRound]=useState<"Tech"| "Hr">("Hr")
   const[mode,setMode]=useState<"manual" | "resume">("manual")
    const fileRef=useRef<HTMLInputElement | null>(null)
@@ -67,7 +69,7 @@ const InterviewPrep = () => {
          try {
           
            const res = await axios.post(
-             "http://localhost:3000/api/ai/interviewprep",
+             `${import.meta.env.VITE_BACKEND_URL}/api/ai/interviewprep`,
              {
                mode,
                skills,
@@ -80,6 +82,7 @@ const InterviewPrep = () => {
            console.log("data: ", res.data);
            setLoading(false);
            setResult(res.data.data);
+           setUser(res.data.user);
            <ToastCustom text="Successfully Recieved Result 🎉"/>
            
          } catch (error: any) {
@@ -102,7 +105,7 @@ const InterviewPrep = () => {
          try {
            const pdf = await toBase64(file);
            const res = await axios.post(
-             "http://localhost:3000/api/ai/interviewprep",
+             `${import.meta.env.VITE_BACKEND_URL}/api/ai/interviewprep`,
              {
                pdf,
                mode,
@@ -114,6 +117,7 @@ const InterviewPrep = () => {
            console.log("data: ", res.data);
            setLoading(false);
            setResult(res.data.data);
+           setUser(res.data.user)
            setFile(null);
          } catch (error: any) {
            console.log(error);

@@ -2,11 +2,12 @@ import express, { Router } from "express";
 import { auth } from "../controller/auth.js";
 import { profile } from "../controller/profile.js";
 import { authMiddleWare } from "../middleware/authMiddleware.js";
+import {  globalLimiter, profileLimiter, strictLimiter } from "../index.js";
 const router: Router = express.Router();
 
-router.post("/login", auth);
-router.get("/me", authMiddleWare, profile);
-router.post("/logout", (req, res) => {
+router.post("/login",strictLimiter, auth);
+router.get("/me",profileLimiter, authMiddleWare, profile);
+router.post("/logout",globalLimiter, (req, res) => {
   res.clearCookie("token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",

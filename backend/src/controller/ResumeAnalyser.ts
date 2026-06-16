@@ -3,7 +3,7 @@ import TryCatch from "../middleware/TryCatch.js";
 import { IUserReq } from "../middleware/authMiddleware";
 import { prisma } from "../lib/prisma";
 import { ai } from "../config/googleConfig";
-import { ResumeAnalyserPrompt } from "../config/prompt";
+import { ResumeAnalyserPrompt, ResumeRoast } from "../config/prompt";
 
 export interface User{
  
@@ -37,10 +37,16 @@ export const hasProAcess=(user:User)=>{
 export const ResumeAnalyser=TryCatch(async(req:IUserReq,res:Response,next:NextFunction)=>{
             
             const id=req.userId
-            const {pdf}=req.body
+            const {pdf,mode}=req.body
+            console.log(mode)
             if(!id){
                 return res.status(404).json({
                     message:"Id is missing please logged in"
+                })
+            }
+            if(!mode){
+                return res.status(404).json({
+                    message:"mode is required"
                 })
             }
             
@@ -61,13 +67,14 @@ export const ResumeAnalyser=TryCatch(async(req:IUserReq,res:Response,next:NextFu
                     message:"file is required!"
                 })
             }
+            const textVal=mode==='normal' ? ResumeAnalyserPrompt : ResumeRoast
             const response = await ai.models.generateContent({
               model: "gemini-2.5-flash",
               contents: [
                 {
                   role: "user",
                   parts: [
-                    { text: ResumeAnalyserPrompt },
+                    { text:textVal },
                     {
                       inlineData: {
                         mimeType: "application/pdf",
@@ -114,8 +121,9 @@ export const ResumeAnalyser=TryCatch(async(req:IUserReq,res:Response,next:NextFu
 
             }
 
-            return  res.status(200).json({
-                    data:jsonResponse
+            return res.status(200).json({
+              data: jsonResponse,
+              user: isExist,
             });
 
 })

@@ -1,3 +1,16 @@
+
+export interface ResumeRoastType {
+  title: string;
+  overall_rating: string;
+  summary: string;
+  experience: string;
+  skills: string;
+  education: string;
+  recruiter_notes: string;
+  advice: string;
+  final_verdict: string;
+}
+
 type SuggestionPriority = "high" | "medium" | "low";
 
 type Suggestion = {

@@ -19,7 +19,7 @@ const AccountPage = () => {
       initial={{opacity:0,y:100,scale:0}}
       animate={{opacity:1,y:0,scale:1}}
       transition={{
-        delay:1,
+        delay:0.3,
         duration:1
       }}
       className="w-150 border flex flex-col items-center justify-between p-4 gap-2  z-100 rounded-md shadow-[-20px_-14px_30px_30px_rgba(200,200,200,0.12)]">

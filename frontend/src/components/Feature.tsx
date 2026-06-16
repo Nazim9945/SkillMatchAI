@@ -1,11 +1,22 @@
 import { CheckCircle2, Star } from "lucide-react";
 import { Features as features } from "../helper/utils";
+import { motion } from "motion/react";
 
 export default function FeatureSection() {
   return (
-    <section
+    <motion.section
       id="features"
       className="py-24 px-6 md:px-12 w-250 mx-auto bg-red-800/90 rounded-lg shadow-[-20px_-14px_30px_30px_rgba(0,0,0,0.12)] mt-10"
+      initial={{opacity:0,y:100}}
+      whileInView={{
+        opacity:1,
+        y:0,
+      }}
+      transition={{
+        delay:0.3,
+        duration:1
+      }}
+      
     >
       <div className="text-center mb-16">
         <span className="flex mb-4 justify-center items-center gap-2 border w-[20%] mx-auto rounded-lg border-gray-600 text-bold text-neutral-400 text-sm">
@@ -59,7 +70,7 @@ export default function FeatureSection() {
           </div>
         ))}
       </div>
-    </section>
+    </motion.section>
   );
 }
 

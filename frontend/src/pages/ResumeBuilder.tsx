@@ -1,3 +1,4 @@
+import useContextData from "@/context/store";
 import { dataResumeImprove } from "@/helper/constantData";
 import ToastCustom from "@/helper/ToastCustom";
 import type { Education, Experience, Project, ResumeData } from "@/helper/types";
@@ -83,6 +84,7 @@ function Section({
   );
 }
 const ResumeBuilder = () => {
+  const{setUser}=useContextData()
    const [mode, setMode] = useState<"manual" | "improve">("manual");
    const [file, setFile] = useState<File | null>(null);
    const [result, setResult] = useState<ResumeData | null>(dataResumeImprove);
@@ -173,14 +175,15 @@ function updateButtet(ei: number, bi: number, val: string) {
           }
 
           const { data } = await axios.post(
-            `http://localhost:3000/api/ai/build`,
-           payload,
+            `${import.meta.env.VITE_BACKEND_URL}/api/ai/build`,
+            payload,
             {
-              withCredentials:true
+              withCredentials: true,
             },
           );
 
           setResult(data);
+          setUser(data.user);
           <ToastCustom text="Your resume is ready to go 🎉"/>
 
         } catch (error: any) {
@@ -198,7 +201,7 @@ function updateButtet(ei: number, bi: number, val: string) {
             try {
               const pdf = await toBase64(file);
               const res = await axios.post(
-                "http://localhost:3000/api/ai/build",
+                import.meta.env.VITE_BACKEND_URL as string + "/api/ai/build",
                 {
                   pdf,
                   mode,
@@ -210,6 +213,7 @@ function updateButtet(ei: number, bi: number, val: string) {
               setLoading(false);
               setResult(res.data.data);
               setFile(null);
+              setUser(res.data.user)
             } catch (error: any) {
               console.log(error);
               setError(

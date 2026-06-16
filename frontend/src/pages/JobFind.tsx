@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { useRef, useState, type ChangeEvent } from "react";
 import { toast } from "sonner";
 import ToastCustom from "@/helper/ToastCustom";
+import useContextData from "@/context/store";
 
 
 
@@ -13,6 +14,7 @@ import ToastCustom from "@/helper/ToastCustom";
 
 
 const JobFind = () => {
+  const {setUser}=useContextData()
   const [mode,setMode]=useState<"manual" | "resume">("manual")
   const fileRef=useRef<HTMLInputElement | null>(null)
   const[error,setError]=useState("")
@@ -34,13 +36,11 @@ const JobFind = () => {
      try {
       
        const res = await axios.post(
-         "http://localhost:3000/api/ai/jobsearch",
+         `${import.meta.env.VITE_BACKEND_URL}/api/ai/jobsearch`,
          {
-           
            mode,
            skills,
-           experience:experience.trim()
-           
+           experience: experience.trim(),
          },
          { withCredentials: true },
        );
@@ -70,10 +70,10 @@ const JobFind = () => {
     try {
       const pdf = await toBase64(file);
       const res = await axios.post(
-        "http://localhost:3000/api/ai/jobsearch",
+        `${import.meta.env.VITE_BACKEND_URL}/api/ai/jobsearch`,
         {
           pdf,
-          mode
+          mode,
         },
         { withCredentials: true },
       );
@@ -81,6 +81,7 @@ const JobFind = () => {
       console.log("data: ", res.data);
       setLoading(false);
       setResult(res.data.data);
+      setUser(res.data.user)
       setFile(null)
     } catch (error: any) {
       console.log(error);
@@ -283,7 +284,7 @@ const JobFind = () => {
               <p className="text-sm  leading-relaxed">{result.summary}</p>
             </div>
 
-            {result.jobs.map((job, i) => (
+            {result.jobs.map((job:any, i:any) => (
               <div
                 key={i}
                 className={`p-6 flex flex-col gap-4 border bg-blue-800/80 rounded-md`}
@@ -306,7 +307,7 @@ const JobFind = () => {
                 </div>
 
                 <div className="flex flex-wrap gap-2">
-                  {job.skills.map((s) => (
+                  {job.skills.map((s:any) => (
                     <span key={s} className="text-gray-200">
                       {s}
                     </span>

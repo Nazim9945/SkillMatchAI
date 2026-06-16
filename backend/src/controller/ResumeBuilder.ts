@@ -94,6 +94,7 @@ export const ResumeBuilder = TryCatch(
 
        return res.status(200).json({
          data: jsonResponse,
+         user:isExist
        });
       },
     

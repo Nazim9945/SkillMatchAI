@@ -27,13 +27,13 @@ if (!id) {
       });
 
     
-  const user = await prisma.user.findFirst({
+  const isExist = await prisma.user.findFirst({
     where: {
       id: parseInt(id),
     },
   });
 
-  if (!user || !canMakeRequest(user)) {
+  if (!isExist || !canMakeRequest(isExist)) {
     return res.status(403).json({
       message: "Upgrade Your plan to continue",
     });
@@ -75,7 +75,7 @@ if (!id) {
       });
     }
 
-     if (!hasProAcess(user)) {
+     if (!hasProAcess(isExist)) {
        await prisma.user.update({
          where: {
            id: parseInt(id),
@@ -91,6 +91,7 @@ if (!id) {
 
     return res.status(200).json({
       data: jsonResponse,
+      user: isExist,
     });
   },
 );
