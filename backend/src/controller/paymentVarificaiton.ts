@@ -1,80 +1,80 @@
 import { NextFunction, Response } from "express";
-import { IUserReq } from "../middleware/authMiddleware";
-import TryCatch from "../middleware/TryCatch";
-import stripe from "../config/stripe";
-import { prisma } from "../lib/prisma";
-import 'dotenv/config'
+import { IUserReq } from "../middleware/authMiddleware.js";
+import TryCatch from "../middleware/TryCatch.js";
+import stripe from "../config/stripe.js";
+import { prisma } from "../lib/prisma.js";
+import "dotenv/config";
 
-export const paymentVarification=TryCatch(async(req:IUserReq,res:Response,next:NextFunction)=>{
-        const sig = req.headers["stripe-signature"];
-        if(!sig) {
-            return res.status(404).json({
-                success:false,
-                message:"sig not found"
-            })
+export const paymentVarification = TryCatch(
+  async (req: IUserReq, res: Response, next: NextFunction) => {
+    const sig = req.headers["stripe-signature"];
+    if (!sig) {
+      return res.status(404).json({
+        success: false,
+        message: "sig not found",
+      });
+    }
+
+    let event;
+
+    try {
+      event = stripe.webhooks.constructEvent(
+        req.body,
+        sig,
+        process.env.STRIPE_WEBHOOK_SEC!,
+      );
+      if (event.type === "checkout.session.completed") {
+        const session = await stripe.checkout.sessions.retrieve(
+          event.data.object.id,
+          { expand: ["line_items"] },
+        );
+        console.log("session is ", session);
+        const id = session.metadata?.userId;
+        if (!id) {
+          console.log("no userId recieved");
+          return res.status(404).json({
+            message: "failed recieving userid",
+          });
         }
 
-        let event;
+        const plan = session.metadata?.plan;
 
-       
-         try {
-             event =  stripe.webhooks.constructEvent(
-               req.body,
-               sig,
-               process.env.STRIPE_WEBHOOK_SEC!,
-             );
-              if (event.type === "checkout.session.completed") {
-                const session = await stripe.checkout.sessions.retrieve(
-                  event.data.object.id,
-                  { expand: ["line_items"] },
-                );
-                console.log("session is ", session);
-                const id = session.metadata?.userId;
-                if (!id) {
-                  console.log("no userId recieved");
-                  return res.status(404).json({
-                    message: "failed recieving userid",
-                  });
-                }
+        let expiryDate = new Date();
 
-                const plan = session.metadata?.plan;
+        if (plan === "month") {
+          expiryDate.setMonth(expiryDate.getMonth() + 1);
+        } else {
+          expiryDate.setMonth(expiryDate.getMonth() + 6);
+        }
 
-                let expiryDate = new Date();
+        const userUpdate = await prisma.user.update({
+          where: {
+            id: parseInt(id),
+          },
+          data: {
+            subscription: expiryDate,
+          },
+        });
+        return res.status(201).json({
+          success: true,
+          user: userUpdate,
+        });
+      }
+      if (event.type === "customer.subscription.deleted") {
+        const session = event.data.object.id;
+        console.log("session deleted one ", session);
+      }
+    } catch (error) {
+      console.log(error);
+      return res.status(404).json({
+        success: false,
+        message: "failed at event",
+      });
+    }
 
-                if (plan === "month") {
-                  expiryDate.setMonth(expiryDate.getMonth() + 1);
-                } else {
-                  expiryDate.setMonth(expiryDate.getMonth() + 6);
-                }
-
-                const userUpdate = await prisma.user.update({
-                  where: {
-                    id: parseInt(id),
-                  },
-                  data: {
-                    subscription: expiryDate,
-                  },
-                });
-                return res.status(201).json({
-                  success: true,
-                  user: userUpdate,
-                });
-              }
-              if(event.type==='customer.subscription.deleted'){
-                const session=event.data.object.id
-                console.log("session deleted one ",session)
-              }
-         } catch (error) {
-            console.log(error)
-            return res.status(404).json({
-                success:false,
-                message:"failed at event"
-            })
-         }
-        
-         return res.status(404).json({
-            success:false,
-            message:"failed at verification"
-         })
-
-})
+    return res.status(404).json({
+      success: false,
+      message: "failed at verification",
+    });
+  },
+);

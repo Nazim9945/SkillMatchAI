@@ -1,7 +1,7 @@
 import axios from "axios";
 import TryCatch from "../middleware/TryCatch.js";
-import { oauth2client } from "../config/googleConfig";
-import { prisma } from "../lib/prisma";
+import { oauth2client } from "../config/googleConfig.js";
+import { prisma } from "../lib/prisma.js";
 import jwt from "jsonwebtoken";
 import "dotenv/config";
 export const auth = TryCatch(async (req, res) => {

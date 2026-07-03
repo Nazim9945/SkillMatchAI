@@ -1,18 +1,18 @@
-import { ai } from "../config/googleConfig";
-import { JobMatcherPrompt } from "../config/prompt";
-import { prisma } from "../lib/prisma";
-import { IUserReq } from "../middleware/authMiddleware";
+import { ai } from "../config/googleConfig.js";
+import { JobMatcherPrompt } from "../config/prompt.js";
+import { prisma } from "../lib/prisma.js";
+import { IUserReq } from "../middleware/authMiddleware.js";
 import TryCatch from "../middleware/TryCatch.js";
-import { canMakeRequest, hasProAcess } from "./ResumeAnalyser";
+import { canMakeRequest, hasProAcess } from "./ResumeAnalyser.js";
 
 export const JobSearch = TryCatch(async (req: IUserReq, res) => {
   const { mode, skills, experience, pdf } = req.body;
-    const id=req.userId
-     if (!id) {
-       return res.status(404).json({
-         message: "id is missing",
-       });
-     }
+  const id = req.userId;
+  if (!id) {
+    return res.status(404).json({
+      message: "id is missing",
+    });
+  }
   if (!mode) return res.status(400).json({ message: "Mode is required" });
   if (mode === "manual" && (!skills?.length || !experience?.trim()))
     return res.status(400).json({
@@ -25,10 +25,10 @@ export const JobSearch = TryCatch(async (req: IUserReq, res) => {
     });
 
   const isExist = await prisma.user.findFirst({
-    where:{
-        id:parseInt(id)
-    }
-  })
+    where: {
+      id: parseInt(id),
+    },
+  });
 
   if (!isExist || !canMakeRequest(isExist)) {
     return res.status(403).json({
@@ -83,8 +83,8 @@ export const JobSearch = TryCatch(async (req: IUserReq, res) => {
     });
   }
 
- return res.status(200).json({
-   data: jsonResponse,
-   user: isExist,
- });
+  return res.status(200).json({
+    data: jsonResponse,
+    user: isExist,
+  });
 });

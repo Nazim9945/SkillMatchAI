@@ -26,7 +26,7 @@ const Datas:{tab:string,href:string}[]=[
 ]
 const Navbar = () => {
     const navigate=useNavigate()
-    const {isAuth}=useContextData()
+    const {isAuth,user}=useContextData()
     const [hoverIdx,setHoverIdx]=useState<number | null>(null)
    
   return (
@@ -44,30 +44,27 @@ const Navbar = () => {
           SkillMatchAI
         </Link>
         <div className="flex items-center justify-center gap-x-7">
-          {Datas.map(
-            (val, idx) => {
-              return (
-                <motion.div
-                  key={val.tab}
-                  onClick={()=>{
-                    navigate(`/${val.href}`)
-                  }}
-                  className="cursor-pointer relative py-2 px-4"
-                  onMouseEnter={() => setHoverIdx(idx)}
-                  onMouseLeave={() => setHoverIdx(null)}
-
-                >
-                  {val.tab}
-                  {hoverIdx == idx && (
-                    <motion.div
-                      layoutId="hoverIdx"
-                      className="absolute inset-0  rounded-full bg-gray-600/20"
-                    ></motion.div>
-                  )}
-                </motion.div>
-              );
-            },
-          )}
+          {Datas.map((val, idx) => {
+            return (
+              <motion.div
+                key={val.tab}
+                onClick={() => {
+                  navigate(`/${val.href}`);
+                }}
+                className="cursor-pointer relative py-2 px-4"
+                onMouseEnter={() => setHoverIdx(idx)}
+                onMouseLeave={() => setHoverIdx(null)}
+              >
+                {val.tab}
+                {hoverIdx == idx && (
+                  <motion.div
+                    layoutId="hoverIdx"
+                    className="absolute inset-0  rounded-full bg-gray-600/20"
+                  ></motion.div>
+                )}
+              </motion.div>
+            );
+          })}
         </div>
         <div>
           {!isAuth && (
@@ -87,9 +84,9 @@ const Navbar = () => {
           {isAuth && (
             <Button
               onClick={() => navigate("/account")}
-              className="h-5 w-5 rounded-full p-3 cursor-pointer"
+              className="p-3 cursor-pointer flex gap-2 items-center justify-center"
             >
-              <User />
+              <User/> <p>{user?.name}</p>
             </Button>
           )}
         </div>

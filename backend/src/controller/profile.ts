@@ -1,6 +1,6 @@
 import { Request } from "express";
 import TryCatch from "../middleware/TryCatch.js";
-import { prisma } from "../lib/prisma";
+import { prisma } from "../lib/prisma.js";
 
 export const profile = TryCatch(async (req: Request, res) => {
   // @ts-ignore
